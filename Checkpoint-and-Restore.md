@@ -1,0 +1,122 @@
+If a program needs to run for longer than the queue will allow, one option is to use
+a technique called checkpoint and restore. This is where a job saves its progress
+shortly before it runs out of time, exits, and then a subsequent job restarts the
+calculation from where it left off. This process can be repeated until the program
+completes and means it is not limited to what it can achieve in 3 days (in the shared
+queue) or 7 days (in the long queue).
+
+The best checkpoint and restore is one built into the program you are running, and
+many popular applications have this capability - however, not all do.
+
+Hamilton has an experimental feature called "Checkpoint and Restore jobs", where it
+attempts to automatically save and restart a job when it reaches the queue limit.
+
+How to use:
+
+* To submit a Checkpoint and Restore job:
+  ```
+  module load chkpt
+  sbatch $CHKPT_HOME/chkpt_job ./my_job_script.sh
+  ```
+
+  By default, the job will run for up to 3 days, but will be checkpointed and
+  requeued 1 hour before it is due to end.
+
+  *Note*: the contents of any "#SBATCH" lines in your job script will be ignored,
+  and so will need to be provided as a flag to sbatch. For example, if your job
+  script included the line "#SBATCH -c 8" to request 8 CPUs, you would need to
+  submit using:
+  ```
+  sbatch -c 8 $CHKPT_HOME/chkpt_job ./my_job_script.sh
+  ```
+
+  *Note*: a new file, `chkpt-<jobid>.out` will contain the output from
+  your job script. The usual `slurm-<jobid>.out` file will contain the
+  checkpoint/restore log for the job.
+
+
+* To test checkpoint/restart while your job is running, execute this command
+  and examine the contents of `slurm-<jobid>.out`:
+  ```
+  scancel --signal=USR1 --batch <jobid>
+  ```
+* To cancel a Checkpoint and Restore job completely:
+  ```
+  scancel <jobid>
+  ```
+
+* Retrieving details about a Checkpoint and Restore job
+
+  When a checkpointed job restarts, its keeps its old jobid. As the `sacct`
+  command only shows you the most recent run by default, the `-D` ("duplicates")
+  flag needs to be used to see the entire execution of the job. For example, the
+  following command shows some useful information:
+  ```
+  sacct -j <jobid> -o jobid,state,totalcpu,cputime,reqmem,maxrss --units=G -D
+  ```
+
+* Restarting a previous Checkpoint and Restore job
+
+  Jobs checkpoint and restart a maximum of 10 times by default (this can be increased,
+  see notes below). If you find that this limit has been reached, but the program
+  has not yet completed, it can be restarted using:
+  ```
+  module load chkpt
+  sbatch <sbatch_options> $CHKPT_HOME/chkpt_job -c <chkptid>
+  ```
+
+  Where <sbatch_options> are the flags you originally supplied to sbatch, and
+  <chkptid> is the id of the checkpoint to resume - taking the form of
+  <jobid>__<runid> (runid is incremented each time the job is restarted).
+  Available checkpoint ids can be listed using the command:
+  ```
+  ls /nobackup/chkpt/$USER
+  ```
+
+Limitations:
+
+* The job cannot use multiple compute nodes or slurm tasks, e.g. MPI applications.
+
+* Files used by the job cannot be held in your home directory and should be copied
+  to /nobackup first. Some advice for some common cases:
+
+  * R libraries. If you have installed some R libraries, you can migrate
+    your R library storage location to /nobackup, such that it can still be
+    used by R, with:
+    ```
+    migrate-to-nobackup ~/R
+    ```
+
+    WARNING - your R library directory will no longer be backed up.
+
+  * Python libraries. If you have installed some Python libraries using `pip`,
+    you can migrate your pip library storage location to /nobackup, such that
+    it can still be used by python, with:
+    ```
+    migrate-to-nobackup ~/.local/lib/python*
+    ```
+
+    WARNING - your Pip Python library directory will nolonger be backed up.
+
+* All files used by the job must be available from all compute nodes - so
+  the node local storage should not be used. The TMPDIR environment
+  variable is automatically set to `/nobackup/$USER/tmp` for checkpoint and
+  restore jobs, so they will use this for temporary files.
+
+* The job cannot used the disk space local to each node ($TMPDIR). As a result,
+  the TMPDIR environment variable seen by your job will be `/nobackup/$USER/tmp`.
+
+  A future development may allow you to stage data in/out of a job so that you
+  can take advantage of the disk space on a compute node.
+
+* Old checkpoints will be automatically deleted if unused for a period of
+  time (likely to be 30 days).
+
+* A job can only restore from a checkpoint if its open files are in the
+  same state as at the time of the checkpoint, e.g. if a program modifies
+  an output file after a checkpoint and then fails, it won't restart.
+
+* By default, the job will only checkpoint and restore 10 times. This is in
+  order to avoid forgotten but infinitely long jobs. If you expect the job
+  to require more than 10 checkpoint and restores, please use the "-r <NUM>"
+  option to chkpt_job.
