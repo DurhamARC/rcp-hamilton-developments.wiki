@@ -12,6 +12,9 @@ Hamilton has an experimental feature called *Checkpoint and Restore jobs*, where
 attempts to automatically save and restart a job when it reaches the queue limit,
 without the application knowing about it.
 
+As this is an experimental feature, we currently limit to specific people. If you
+would like join the people testing it, please let us know.
+
 How to use:
 
 * To submit a Checkpoint and Restore job:
