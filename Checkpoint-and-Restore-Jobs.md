@@ -33,7 +33,7 @@ How to use:
   sbatch -c 8 $CHKPT_HOME/chkpt_job ./my_job_script.sh
   ```
 
-* Output files:
+* Changes to output files:
 
   A new file, `chkpt-<jobid>.out` will contain the output from your job script.
   The usual `slurm-<jobid>.out` file will contain the checkpoint/restore messages
@@ -41,7 +41,7 @@ How to use:
   that is not checkpointing or restarting.
 
 
-Further details:
+Further usage details:
 
 * Testing checkpoint and restart
 
@@ -86,12 +86,6 @@ Further details:
   ```
   ls /nobackup/chkpt/$USER
   ```
-
-* By default, the job will only checkpoint and restore 10 times. This is in
-  order to avoid forgotten but infinitely long jobs. If you expect the job
-  to require more than 10 checkpoint and restores, please use the "-r <NUM>"
-  option to chkpt_job.
-
 
 Limitations:
 
