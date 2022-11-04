@@ -23,9 +23,9 @@ How to use:
   By default, the job will run for up to 3 days, but will be checkpointed and
   requeued 1 hour before it is due to end.
 
-  *Note*: the contents of any "#SBATCH" lines in your job script will be ignored,
+  *Note*: the contents of any `#SBATCH` lines in your job script will be ignored,
   and so need to be provided as a flag to sbatch. For example, if your job
-  script included the line "#SBATCH -c 8" to request 8 CPUs, you would need to
+  script included the line `#SBATCH -c 8` to request 8 CPUs, you would need to
   submit using:
   ```
   sbatch -c 8 $CHKPT_HOME/chkpt_job ./my_job_script.sh
