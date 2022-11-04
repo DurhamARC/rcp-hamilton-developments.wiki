@@ -8,9 +8,9 @@ queue) or 7 days (in the long queue).
 The best checkpoint and restore is one built into the program you are running, and
 many popular applications have this capability - however, not all do.
 
-Hamilton has an experimental feature called "Checkpoint and Restore jobs", where it
+Hamilton has an experimental feature called *Checkpoint and Restore jobs*, where it
 attempts to automatically save and restart a job when it reaches the queue limit,
-without this functionality needing to be written into the application being run.
+without the application knowing about it.
 
 How to use:
 
