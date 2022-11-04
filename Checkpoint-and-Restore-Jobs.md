@@ -9,7 +9,8 @@ The best checkpoint and restore is one built into the program you are running, a
 many popular applications have this capability - however, not all do.
 
 Hamilton has an experimental feature called "Checkpoint and Restore jobs", where it
-attempts to automatically save and restart a job when it reaches the queue limit.
+attempts to automatically save and restart a job when it reaches the queue limit,
+without this functionality needing to be written into the application being run.
 
 How to use:
 
@@ -30,16 +31,27 @@ How to use:
   sbatch -c 8 $CHKPT_HOME/chkpt_job ./my_job_script.sh
   ```
 
-  *Note*: a new file, `chkpt-<jobid>.out` will contain the output from
-  your job script. The usual `slurm-<jobid>.out` file will contain the
-  checkpoint/restore log for the job.
+* Output files:
+
+  A new file, `chkpt-<jobid>.out` will contain the output from your job script.
+  The usual `slurm-<jobid>.out` file will contain the checkpoint/restore messages
+  for the job.
+
+  If you have problems with checkpoint and restart, please do let us know and
+  direct us to where the relevant `chkpt-<jobid>.out` file is on Hamilton.
 
 
-* To test checkpoint/restart while your job is running, execute this command
-  and examine the contents of `slurm-<jobid>.out`:
+Further details:
+
+* Testing checkpoint and restart
+
+  When using a new application with checkpoint and restart, we recommend testing
+  it. While your job is running, execute this command to force a checkpoint and
+  restart:
   ```
   scancel --signal=USR1 --batch <jobid>
   ```
+
 * To cancel a Checkpoint and Restore job completely:
   ```
   scancel <jobid>
