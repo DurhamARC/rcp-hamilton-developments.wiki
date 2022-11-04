@@ -79,8 +79,8 @@ Further usage details:
   ```
 
   Where `<sbatch_options>` are the flags you originally supplied to sbatch, and
-  `<chkptid>` is the id of the checkpoint to resume - taking the form of
-  `<jobid>__<runid>` (runid is incremented each time the job is restarted).
+  `<chkptid>` is the id of the checkpoint to resume (it takes the form of
+  `<jobid>__<runid>`, where runid is incremented each time the job is restarted).
 
   Available checkpoint ids can be listed using the command:
   ```
