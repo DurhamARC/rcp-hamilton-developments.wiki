@@ -21,9 +21,11 @@ How to use:
   ```
 
   By default, the job will run for up to 3 days, but will be checkpointed and
-  requeued 1 hour before it is due to end.
+  requeued 1 hour before it is due to end. Other limitations, such as the
+  number of CPU cores and memory available to the job, are the same as they
+  usually are for non-checkpoint and restart jobs.
 
-  *Note*: the contents of any `#SBATCH` lines in your job script will be ignored,
+  **Important**: the contents of any `#SBATCH` lines in your job script will be ignored,
   and so need to be provided as a flag to sbatch. For example, if your job
   script included the line `#SBATCH -c 8` to request 8 CPUs, you would need to
   submit using:
