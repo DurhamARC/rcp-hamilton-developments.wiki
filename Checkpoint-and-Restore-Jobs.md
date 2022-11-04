@@ -20,6 +20,7 @@ How to use:
 * To submit a Checkpoint and Restore job:
   ```
   module load chkpt
+  chmod u+x my_job_script.sh
   sbatch $CHKPT_HOME/chkpt_job ./my_job_script.sh
   ```
 
