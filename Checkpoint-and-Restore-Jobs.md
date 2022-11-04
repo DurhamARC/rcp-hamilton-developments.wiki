@@ -69,21 +69,29 @@ Further details:
 
 * Restarting a previous Checkpoint and Restore job
 
-  Jobs checkpoint and restart a maximum of 10 times by default (this can be increased,
-  see notes below). If you find that this limit has been reached, but the program
-  has not yet completed, it can be restarted using:
+  Jobs run a maximum of 10 times by default, although this can be increased
+  using the `-r <maxruns>` flag to `chkpt_job`. If you find that a checkpoint and
+  restore job has stopped restarting because this limit has been reached, it can
+  be restarted using:
   ```
   module load chkpt
   sbatch <sbatch_options> $CHKPT_HOME/chkpt_job -c <chkptid>
   ```
 
-  Where <sbatch_options> are the flags you originally supplied to sbatch, and
-  <chkptid> is the id of the checkpoint to resume - taking the form of
-  <jobid>__<runid> (runid is incremented each time the job is restarted).
+  Where `<sbatch_options>` are the flags you originally supplied to sbatch, and
+  `<chkptid>` is the id of the checkpoint to resume - taking the form of
+  `<jobid>__<runid>` (runid is incremented each time the job is restarted).
+
   Available checkpoint ids can be listed using the command:
   ```
   ls /nobackup/chkpt/$USER
   ```
+
+* By default, the job will only checkpoint and restore 10 times. This is in
+  order to avoid forgotten but infinitely long jobs. If you expect the job
+  to require more than 10 checkpoint and restores, please use the "-r <NUM>"
+  option to chkpt_job.
+
 
 Limitations:
 
@@ -110,25 +118,18 @@ Limitations:
 
     WARNING - your Pip Python library directory will nolonger be backed up.
 
+* A job can only restore from a checkpoint if its open files are in the
+  same state as at the time of the checkpoint, e.g. if a program modifies
+  an output file after a checkpoint and then fails, it won't restart.
+
 * All files used by the job must be available from all compute nodes - so
   the node local storage should not be used. The TMPDIR environment
   variable is automatically set to `/nobackup/$USER/tmp` for checkpoint and
   restore jobs, so they will use this for temporary files.
 
-* The job cannot used the disk space local to each node ($TMPDIR). As a result,
-  the TMPDIR environment variable seen by your job will be `/nobackup/$USER/tmp`.
-
   A future development may allow you to stage data in/out of a job so that you
-  can take advantage of the disk space on a compute node.
+  can take advantage of the local disk space on a compute node.
 
 * Old checkpoints will be automatically deleted if unused for a period of
   time (likely to be 30 days).
 
-* A job can only restore from a checkpoint if its open files are in the
-  same state as at the time of the checkpoint, e.g. if a program modifies
-  an output file after a checkpoint and then fails, it won't restart.
-
-* By default, the job will only checkpoint and restore 10 times. This is in
-  order to avoid forgotten but infinitely long jobs. If you expect the job
-  to require more than 10 checkpoint and restores, please use the "-r <NUM>"
-  option to chkpt_job.
