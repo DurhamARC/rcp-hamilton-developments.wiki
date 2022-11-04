@@ -24,7 +24,7 @@ How to use:
   requeued 1 hour before it is due to end.
 
   *Note*: the contents of any "#SBATCH" lines in your job script will be ignored,
-  and so will need to be provided as a flag to sbatch. For example, if your job
+  and so need to be provided as a flag to sbatch. For example, if your job
   script included the line "#SBATCH -c 8" to request 8 CPUs, you would need to
   submit using:
   ```
