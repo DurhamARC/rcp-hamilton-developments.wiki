@@ -117,12 +117,13 @@ Limitations:
   an output file after a checkpoint and then fails, it won't restart.
 
 * All files used by the job must be available from all compute nodes - so
-  the node local storage should not be used. The TMPDIR environment
-  variable is automatically set to `/nobackup/$USER/tmp` for checkpoint and
-  restore jobs, so they will use this for temporary files.
+  the node local storage should not be used. Because of this, the TMPDIR
+  environment variable is automatically set to `/nobackup/$USER/tmp` for
+  checkpoint and restore jobs, so they will use this for temporary files.
 
   A future development may allow you to stage data in/out of a job so that you
-  can take advantage of the local disk space on a compute node.
+  can take advantage of the local disk space on a compute node. Please let
+  us know if this is important to you.
 
 * Old checkpoints will be automatically deleted if unused for a period of
   time (likely to be 30 days).
