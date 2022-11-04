@@ -37,10 +37,8 @@ How to use:
 
   A new file, `chkpt-<jobid>.out` will contain the output from your job script.
   The usual `slurm-<jobid>.out` file will contain the checkpoint/restore messages
-  for the job.
-
-  If you have problems with checkpoint and restart, please do let us know and
-  direct us to where the relevant `chkpt-<jobid>.out` file is on Hamilton.
+  for the job, which we will find useful if you ask us to help you with a job
+  that is not checkpointing or restarting.
 
 
 Further details:
