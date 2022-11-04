@@ -125,6 +125,5 @@ Limitations:
   can take advantage of the local disk space on a compute node. Please let
   us know if this is important to you.
 
-* Old checkpoints will be automatically deleted if unused for a period of
-  time (likely to be 30 days).
+* Old checkpoints will be automatically deleted if unused for 30 days.
 
