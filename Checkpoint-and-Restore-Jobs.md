@@ -17,7 +17,8 @@ would like join the people testing it, please let us know.
 
 How to use:
 
-* To submit a Checkpoint and Restore job:
+* To submit a Checkpoint and Restore job (the `chmod` command is only needed the
+  first time):
   ```
   module load chkpt
   chmod u+x my_job_script.sh
