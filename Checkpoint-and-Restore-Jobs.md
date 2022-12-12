@@ -30,6 +30,11 @@ How to use:
   number of CPU cores and memory available to the job, are the same as they
   usually are for non-checkpoint and restart jobs.
 
+  **Important**: the files in use by the job when it is checkpointed need to
+  be in `/nobackup`, otherwise checkpointing will fail (see Limitations, below).
+  The job script should `cd` to somewhere in /nobackup to avoid running in
+  your home directory.
+
   **Important**: the contents of any `#SBATCH` lines in your job script will be ignored,
   and so need to be provided as a flag to sbatch. For example, if your job
   script included the line `#SBATCH -c 8` to request 8 CPUs, you would need to
