@@ -122,6 +122,10 @@ Limitations:
 
     WARNING - your Pip Python library directory will nolonger be backed up.
 
+  We provide a tool to help identify any open files in your home directory.
+  If you run a test job, the command `chkptproblems <JOBID>` run on a login
+  node will report on any open files that are situated in your home directory.
+
 * A job can only restore from a checkpoint if its open files are in the
   same state as at the time of the checkpoint, e.g. if a program modifies
   an output file after a checkpoint and then fails, it won't restart.
@@ -130,6 +134,10 @@ Limitations:
   the node local storage should not be used. Because of this, the TMPDIR
   environment variable is automatically set to `/nobackup/$USER/tmp` for
   checkpoint and restore jobs, so they will use this for temporary files.
+
+  We provide a tool to help identify any open files on node local storage.
+  If you run a test job, the command `chkptproblems <JOBID>` run on a login
+  node will report on any open files that are situated on a compute node.
 
   A future development may allow you to stage data in/out of a job so that you
   can take advantage of the local disk space on a compute node. Please let
