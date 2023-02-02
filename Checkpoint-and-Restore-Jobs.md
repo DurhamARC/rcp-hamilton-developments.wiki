@@ -62,7 +62,8 @@ Further usage details:
   chkptproblems <jobid>
   ```
 
-  If it reports a list of programs ("COMMAND") and files they have open ("NAME"),
+  If it reports a list of programs (under the "COMMAND" column) and files they have
+  open (under the "NAME" column),
   then these files are stored in a location that will prevent your job from
   being successfully checkpointed. Please modify your job that it only uses files
   stored on /nobackup.
