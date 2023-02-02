@@ -32,6 +32,7 @@ How to use:
 
   **Important**: the files in use by the job when it is checkpointed need to
   be in `/nobackup`, otherwise checkpointing will fail (see Limitations, below).
+  This includes job output files.
   The job script should `cd` to somewhere in /nobackup to avoid running in
   your home directory.
 
@@ -56,8 +57,18 @@ Further usage details:
 * Testing checkpoint and restart
 
   When using a new application with checkpoint and restart, we recommend testing
-  it. While your job is running, execute this command to force a checkpoint and
-  restart:
+  it. While your job is running, execute this command:
+  ```
+  chkptproblems <jobid>
+  ```
+
+  If it reports a list of programs ("COMMAND") and files they have open ("NAME"),
+  then these files are stored in a location that will prevent your job from
+  being successfully checkpointed. Please modify your job that it only uses files
+  stored on /nobackup.
+
+  Once your job only uses files on /nobackup, submit it again and force a checkpoint
+  and restart to test:
   ```
   scancel --signal=USR1 --batch <jobid>
   ```
